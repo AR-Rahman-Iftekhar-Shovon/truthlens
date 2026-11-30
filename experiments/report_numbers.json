@@ -1,0 +1,22 @@
+{
+  "note": "Hand-recorded from pasted run logs (see docs/results.md). Values not stored in other experiment files.",
+  "retrieval_dev": {
+    "k": [1, 5, 10, 20, 50],
+    "BM25": {"recall": [0.3323, 0.6110, 0.6757, 0.7348, 0.7938], "mrr": 0.7249},
+    "Dense (MiniLM)": {"recall": [0.3713, 0.6827, 0.7622, 0.8167, 0.8727], "mrr": 0.7861},
+    "Hybrid (RRF)": {"recall": [0.3660, 0.6704, 0.7482, 0.8193, 0.8800], "mrr": 0.7815},
+    "Dense + fine-tuned reranker": {"recall": [0.3181, 0.6519, 0.7626, 0.8384, 0.8727], "mrr": 0.7206}
+  },
+  "verifier_confusion_seed44": {
+    "labels": ["SUPPORTED", "REFUTED", "UNKNOWN"],
+    "claim only": [[53, 62, 7], [50, 242, 13], [10, 14, 11]],
+    "gold evidence": [[73, 46, 3], [41, 252, 12], [12, 10, 13]],
+    "retrieved top-5": [[49, 72, 1], [32, 266, 7], [10, 21, 4]]
+  },
+  "risk_coverage_seed42": {"coverage": [1.0, 0.8, 0.6, 0.4, 0.2], "accuracy": [0.697, 0.751, 0.827, 0.854, 0.837]},
+  "calibration_seed42": {"ECE": [0.1413, 0.0376], "NLL": [0.8549, 0.7453]},
+  "baselines_test": {
+    "LIAR macro-F1": {"TF-IDF + LogReg": [0.622, 0.0], "DistilRoBERTa": [0.6352, 0.012]},
+    "ClaimBuster check-worthy F1": {"TF-IDF + LogReg": [0.676, 0.0], "DistilRoBERTa": [0.780, 0.009]}
+  }
+}
